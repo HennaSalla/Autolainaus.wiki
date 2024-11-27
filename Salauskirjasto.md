@@ -1,0 +1,12 @@
+# Salauskirjasto
+
+Salasanoja ei pitäisi koskaan tallentaa sovelluksen asetuksiin **selväkielisessä (plain text)**-muodossa. Python-kirjasto `cryptography`-mahdollistaa tiedostojen ja yksittäisten merkkijonojen salaamisen. Salatusta tekstistä käytetään termiä **salateksti (cryptotext)**. Salausta voidaan periaatteessa tehdä kahdella eri tekniikalla: **symmetrinen** tai **asymmetrinen** salauksella. Symmetrist salausta eli ns. salaisen avaimen salausta tehdään siten, että salaamaton ns. selkoteksti muutetaan salakieliseksi kryptotekstiksi käyttämällä salausfunktiota ja salausavainta. Salakielinen teksti muutetaan takaisin selkotekstiksi salausfunktion käänteisfunktiolla käyttäen samaa avainta.
+
+> 🗝️ Klassisin salaus lienee **Caesar** salaus, jota Rooman keisarin Julius Caesarin kerrotaan käyttäneen viesteissään roomalaisille sotapäälliköille. Esim. Viestin sisältö on selkotekstinä "MOI" salausfunktiona on yhteenlasku (+) ja avaimena on luku 3. Salattaessa siirretään kirjaimi aakkosissa avaimen verran eteenpäin: "PRL" Viesti puretaan käänteisfunktiolla, joka on vähennyslasku (-) jolloin "PRL":stä saadaan alkuperäinen "MOI"
+
+Asymmetrinen salaus taas perustuu funktioihin, joille ei ole olemassa käänteisfunktiota. Silloin salausta ei voi purkaa enää sillä avaimella, jolla salaus on tehty. Tarvitaan toinen funktio ja toinen avain, jolla salaus puretaan. Avainta, jolla salakirjoitetaan kutsutaan **julkiseksi avaimeksi (public key)** ja avainta, jolla purkaminen tapahtuu **yksityisavaimeksi (private key)** Teknologia perustuvat matemaattikkojen Rivest, Shamir ja Adelman tekemiin alkuluku (prime number) tutkimuksiin.
+
+## Cryptography-kirjasto
+Kirjasto on ulkoinen kirjasto, joka asennetaan komennolla `pip install cryptography` ja se kannattaa saman tien listä `requirements.txt`-tiedostoon. Kirjastossa on **Fernet**-salaus symmetriseen, esim. tallennettavien salasanojen, suojaukseen. Asymmetriseen salaukseen voi käyttää **RSA**-salausta, joka sisältää myös työkalut käyttäjän luotettavaan tunnistamiseen.
+
+>💡 Tavanomaiseen sähköpostin ja tiedostojen salaukseen kannattaa käyttää GPG4WIN-sovellusta. Sen mukana tulee pdf-ohje, jossa on kerrottu hauskasti erilaisista salaustekniikoista ja niiden toiminnasta. https://www.gpg4win.org/index.html Mac-käyttäjät löytävät vastaavat työkalut osoitteesta: https://gpgtools.org/
