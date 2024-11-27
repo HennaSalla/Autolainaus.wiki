@@ -13,7 +13,7 @@ Kirjasto on ulkoinen kirjasto, joka asennetaan komennolla `pip install cryptogra
 
 ### Fernet-salaus
 
-Kirjastosta löytyvästä fernet-moduulista löytyy Fernet-luokka, jonka avulla voidaan suorittaa salaaminen, salauksen purkaminen sekä luoda oikean mittainen avain. Salaus käyttää tavukoodia (byte), jotta salausavaimen merkit ja salakirjoitettavan tekstin merkit ovat suoraan matemaattisesti yhdistettävissä loogisilla operaatioilla.
+Kirjastosta löytyvästä `fernet`-moduulista löytyy `Fernet`-luokka, jonka avulla voidaan suorittaa salaaminen, salauksen purkaminen sekä luoda oikean mittainen avain. Salaus käyttää tavukoodia (byte), jotta salausavaimen merkit ja salakirjoitettavan tekstin merkit ovat suoraan matemaattisesti yhdistettävissä loogisilla operaatioilla.
 
 Seuraavassa esimerkissä on koodi, joka salakirjoittaa ja purkaa salasanan:
 
