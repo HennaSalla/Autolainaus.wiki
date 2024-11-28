@@ -12,7 +12,7 @@ Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi a
 
 > 💡 opekoneeseen on asennettu myös PostgreSQL versio 17. Se käyttää porttia 5433 ja salasana on se tuttu vakiosalasana
 
-```python
+```
 Installation Directory: C:\Program Files\PostgreSQL\17
 Server Installation Directory: C:\Program Files\PostgreSQL\17
 Data Directory: C:\Program Files\PostgreSQL\17\data
