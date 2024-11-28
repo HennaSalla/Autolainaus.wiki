@@ -2,6 +2,26 @@
 
 Tietokannan käsitemalli (ER-kaavio) on seuraava:
 
-![Autolainauksen käsitemalli](https://github.com/HennaSalla/Autolainaus/blob/development/docs/pictures/AutolainausArchitect.png)
+![Autolainauksen käsitemalli](https://github.com/HennaSalla/Autolainaus/blob/main/docs/pictures/AutolainausArchitect.png)
 
 Tietokanta koostuu kahdesta pääkäsitteestä `lainaaja` ja `auto`. Välittävänä käsitteenä toimii `lainaus` joka yhdistää käsitteet toisiinsa 1-moneen telaatiolla. Käsitemallia luetaan sanallisesti: "Yhdellä lainaajalla on monta lainausta ja autolla on monta lainausta". Lainaustapahtumassa `lainaus` voi olla kerrallaan vain yksi `lainaaja` ja yksi `auto`.
+
+# Tietokannan hallintajärjestelmä
+
+Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi asennettuna työasemissa. Hallinta tapahtuu **PG-Admin**-ohjelman avulla.
+
+> 💡 opekoneeseen on asennettu myös PostgreSQL versio 17. Se käyttää porttia 5433 ja salasana on se tuttu vakiosalasana
+
+```python
+Installation Directory: C:\Program Files\PostgreSQL\17
+Server Installation Directory: C:\Program Files\PostgreSQL\17
+Data Directory: C:\Program Files\PostgreSQL\17\data
+Database Port: 5433
+Database Superuser: postgres
+Operating System Account: NT AUTHORITY\NetworkService
+Database Service: postgresql-x64-17
+Command Line Tools Installation Directory: C:\Program Files\PostgreSQL\17
+pgAdmin4 Installation Directory: C:\Program Files\PostgreSQL\17\pgAdmin 4
+Stack Builder Installation Directory: C:\Program Files\PostgreSQL\17
+Installation Log: C:\Users\MikaVainio\AppData\Local\Temp\install-postgresql.log
+```
