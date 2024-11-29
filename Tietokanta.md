@@ -25,3 +25,4 @@ pgAdmin4 Installation Directory: C:\Program Files\PostgreSQL\17\pgAdmin 4
 Stack Builder Installation Directory: C:\Program Files\PostgreSQL\17
 Installation Log: C:\Users\MikaVainio\AppData\Local\Temp\install-postgresql.log
 ```
+> 💡 Jos SQL Power Arcitect -ohjelma hukkaa tietokanta-ajureita poista `pl.ini`-tiedosto ja käynnistä ohjelma uudelleen. Tiedosto on käyttäjän profiilipolussa esim. `C:\Users\MikaVainio\pl.ini`
