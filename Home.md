@@ -20,7 +20,7 @@ Jos `_ui.py`-tiedostoa ei muodostu sen voi myös tehdä komentoriviltä `pyside6
 
 Ohjelma hyödyntää **PostgreSQL**-tietokantapalvelinta. Siinä on kaksi erillistä sovellusta:
 
-![Sovellukset ja tietokanta](https://github.com/HennaSalla/Autolainaus/blob/development/docs/pictures/Riippuvuudet.drawio.png)
+![Moduulien väliset riipuvuudet](https://github.com/HennaSalla/Autolainaus/blob/development/docs/pictures/RiippuvuudetSovellukset.png)
 
 1. Opiskelijan sovellus, joka mahdollistaa ainoastaan auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa `lending.ui`. Python kielelle käänetty tiedosto on `lending_ui.py` ja varsinainen ohjelmatiedosto `veacleLending.py`
 2. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinin. Pääikkuna on `administrative.ui`. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
@@ -34,4 +34,4 @@ Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraav
 
 Tiedostojen väliset riippuvuudet ilmenevät seuraavasta kaaviosta:
 
-![Moduulien väliset riipuvuudet](https://github.com/HennaSalla/Autolainaus/blob/development/docs/pictures/RiippuvuudetSovellukset.png)
+![Sovellukset ja tietokanta](https://github.com/HennaSalla/Autolainaus/blob/development/docs/pictures/Riippuvuudet.drawio.png)
