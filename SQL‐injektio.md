@@ -4,7 +4,7 @@ Erityisesti selaimella ilman käyttäjän luotettavaa tunnistamista toimivat sov
 
 Sovelluskehittäjän ajatus SQL-lauseesta ja käyttöliitymästä, jolla lisätään rivi asiakas-tauluun:
 
-![image]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2024-12\designer_qfLdt2DgE3.png")
+![image]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2024-12\designer_oMzZ8ZFrlZ.png"")
 
 ```sql
 --Tallenetaan asiakkaan tiedot asiakas-tauluun
