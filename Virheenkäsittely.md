@@ -8,10 +8,44 @@ Sovelluksen **PostgreSQL**-tietokannan hallintajärjestelmä generoi virheilmoit
 
 Sama tilanne pätee myös kaikkiin muihin moduuleihin, joita sovellus käyttää. Jos niissä on generoitu virheilmoituksia, ne pitää muistaa välittää `raise`-komenolla pääohjelmalle käsiteltäväksi.
 
-Koodikatkelmassa on `dbOperations.py`-moduulin koodi, joka välittää virheen pääohjelmalle. Se perii yleisen sisään rakennetun `Exception`-luokan sekä `psycopg2`-kirjastossa määritellyn `Error`
+Koodikatkelmassa on `dbOperations.py`-moduulin koodi, joka välittää virheen pääohjelmalle. Se perii yleisen sisään rakennetun `Exception`-luokan sekä `psycopg2`-kirjastossa määritellyn `Error`-luokan ominaisuudet.
 
 ```python
         # Jos tapahtuu virhe, välitetään se luokaa käytävälle ohjelmalle
         except (Exception, psycopg2.Error) as e:
             raise e
+```
+
+Pääohjelmassa tietokantamoduulin lähettämään virheilmoitukseen reagoidaan seuraavasti:
+
+```python
+        # Kutsutaan tallennusmetodia
+        try:
+            dbConnection.addToTable(tableName, lenderDictionary)
+
+        # Virheen tapahtuessa avataan msgBox openWarnign-metodin avulla
+        except Exception as e:
+            self.openWarning('Tallennus ei onnistunut', str(e))
+```
+
+Kun virheilmoitus nätetään käyttäjälle, se pitää muuttaa merkkijonoksi, koska virheilmoituksessa saattaa olla myös numeroita ja totuusarvoja.
+
+Virheilmoitusdialogin koodi voidaan toteuttaa seuraavasti:
+
+```python
+    # Malli mahdollista virheilmoitusta varten
+    def openWarning(self, title: str, text: str) -> None:
+        """Opens a message box for errors
+
+        Args:
+            title (str): The title of the message box
+            text (str): Error message
+        """
+        msgBox = QtWidgets.QMessageBox()
+        msgBox.setIcon(QtWidgets.QMessageBox.Critical)
+        msgBox.setWindowTitle(title)
+        msgBox.setText('Tapahtui vakava virhe')
+        msgBox.setDetailedText(text)
+        msgBox.setStandardButtons(QtWidgets.QMessageBox.Ok)
+        msgBox.exec()
 ```
