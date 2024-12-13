@@ -4,7 +4,7 @@ Erityisesti selaimella ilman käyttäjän luotettavaa tunnistamista toimivat sov
 
 Sovelluskehittäjän ajatus SQL-lauseesta ja käyttöliitymästä, jolla lisätään rivi asiakas-tauluun:
 
-![image]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2024-12\designer_oMzZ8ZFrlZ.png"")
+![imge](https://i.imgur.com/wYtpuaZ.png)
 
 ```sql
 --Tallenetaan asiakkaan tiedot asiakas-tauluun
@@ -13,7 +13,7 @@ INSERT INTO asiakas (nimi, ika) VALUES ('Kunto Kalpa', 57);
 
 Pahantahtoinen käyttäjä hyödyntää SQL-injektiota syöttämällä datan lisäksi myös SQL-koodia:
 
-![imge]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2024-12\designer_oMzZ8ZFrlZ.png")
+![imge](https://i.imgur.com/11jw3jg.png)
 
 ```sql
 -- Tallennetaan asiakkaan tiedot asiakas-tauluun
