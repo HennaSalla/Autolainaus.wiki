@@ -2,12 +2,18 @@
 
 Erityisesti selaimella ilman käyttäjän luotettavaa tunnistamista toimivat sovellukset ovat alttiita erilaisille hyökkäyksille. Yksi yleisimmistä hyökkäyksistä on **SQL-injektio**. Siinä hyökkääjä syöttää käyttöliittymään arvon, joka sisältää SQL-koodia. Jos sovellus on rakennettu huonosti ja sovelluksen käyttöoikeuksia ei ole rajoitettu, seuraukset voivat olla tuhoisia.
 
-Sovelluskehittäjän ajatus SQL-lauseesta, jolla lisätään rivi asiakas-tauluun:
+Sovelluskehittäjän ajatus SQL-lauseesta ja käyttöliitymästä, jolla lisätään rivi asiakas-tauluun:
+
+![image]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2024-12\designer_qfLdt2DgE3.png")
 
 ```sql
 --Tallenetaan asiakkaan tiedot asiakas-tauluun
-INSERT INTO asiakas (nimi, ika) VALUES ('Jonne Janttari', 17);
+INSERT INTO asiakas (nimi, ika) VALUES ('Kunto Kalpa', 57);
 ```
+
+Pahantahtoinen käyttäjä hyödyntää SQL-injektiota syöttämällä datan lisäksi myös SQL-koodia:
+
+![imge]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2024-12\designer_oMzZ8ZFrlZ.png")
 
 ```sql
 -- Tallennetaan asiakkaan tiedot asiakas-tauluun
