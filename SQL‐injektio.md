@@ -34,7 +34,7 @@ Sovellusta tehtäessä mahdolliset injektioyritykset on pidettävä mielessä. K
 ## 2. Käytetään tietokantakirjaston tai ORM:n valmiita funktioita:
 * Ei muodosteta suoraan upotettuja SQL-lauseita ohjelmakoodiin
 
-> ORM Object Relational Mapping on termi, jota käytetään kirjastosta tai ohjelmaa, joka muuntaa tietokannan taulurakenteen ohjelmointikielen objektirakenteeksi
+> ORM Object Relational Mapping on termi, jota käytetään kirjastosta tai ohjelmasta, joka muuntaa tietokannan taulurakenteen ohjelmointikielen objektirakenteeksi
 
 ## 3. Kirjoitetaan omaan koodiin tarkistukset injektioiden varalta:
 * Poistetaan elementtien merkkijonoista erikoismerkit `;`, `'` tai `--`
