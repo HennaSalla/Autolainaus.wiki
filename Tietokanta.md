@@ -26,3 +26,17 @@ Stack Builder Installation Directory: C:\Program Files\PostgreSQL\17
 Installation Log: C:\Users\MikaVainio\AppData\Local\Temp\install-postgresql.log
 ```
 > 💡 Jos SQL Power Arcitect -ohjelma hukkaa tietokanta-ajureita, poista `pl.ini`-tiedosto ja käynnistä ohjelma uudelleen. Tiedosto on käyttäjän profiilipolussa esim. `C:\Users\adm.STARSOFT\pl.ini`. Polku löytyy ohjelman valikosta: `File - User Preference - General`
+
+# Moduuli tietokannan käsittelyyn
+
+Autolainaussovellusta varten on tehty moduuli `dbOperations.py`, joka mahdollistaa sovelluksen vaatimien tietokantaoperaatoreiden tekemisen. Varsinainen tietokantayhteys määritellään olionmuodostimessa ja luokka sisältää metodit **CRUD**-operaatioihin (Create, Read, Update, Delete). Konstruktori-metodi on seuraava:
+
+```python
+```
+
+## Tiedon lisääminen
+
+Tiedon lisääminen tapahtuu `addToTable`-metodin avulla. Metodi on tehty seuraavalla tavalla:
+
+```python
+```
