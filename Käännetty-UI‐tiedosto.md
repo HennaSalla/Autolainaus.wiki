@@ -37,3 +37,44 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 Ohjelman alussa ladataan tarvittavat kirjastot ja moduulit, joiden joukossa on käänetty käyttöliitymä `mainWindow_ui.py`. Sen jälkeen määritellään luokka `MainWindow`, joka perii kahden eri luokan ominaisuudet ja metodit: `QMainWindow`on PySide:n luokka, joka pitää sisällään pääohjelman vaatimat toiminnot. `Ui_MainWindow`-luokka kuuluu käänettyyn käyttöliitymään ja tuo kaikki käyttöliitymän elementit pääohjelmaan.
 
 Varsinainen käyttöliitymä luodaan `MainWindow`-luokan olioihin ominaisuutena `self.ui = Ui_Mainwindow()` komenolla, jossa kutsutaan käänetyn käyttöliittymän konstruktorimetodia. Käyttöliitymä ei kuitenkaan ole suoraan käytettävissä, vaan se aktivoidaan metodilla `self.ui.setupUi(self)`
+
+## Käyttöliittymän toimintojen ohjelmointi
+
+Kun käyttäjä painaa hiiren painiketta tai käyttää näppäimistöä syntyy ns. **Event** (tapahtuma). Kuin se yhdistetään käyttöliittymäelementtiin,jonka kohdalla se tapahtuu saadaan ns. **Signal** (signaali). Sen tarkoituksena on aikaansaada jokin toiminto, joita Qt kutsuu nimellä **Slot**. Se on yksinkertainen metodi, joita kutsutaan, kuten seuraavissa esimerkeissä on thety (jatkoa edell. koodikatkelmalle):
+
+```python
+        # OHJELMOIDUT SIGNAALIT
+        # ---------------------
+        
+        # Kun Tulosta-painiketta on klikattu, kutsutaan updatePrintedLabel-metodia
+        self.ui.tulostaPushButton.clicked.connect(self.updatePrintedLabel)
+
+        
+   
+   
+    # OHJELMOIDUT SLOTIT
+    # ------------------
+
+    # Muutetaan tulostettuLabel:n sisältö: teksti ja väri
+    def updatePrintedLabel(self):
+        self.ui.tulostettuLabel.setText('Tulostettu')
+        self.ui.tulostettuLabel.setStyleSheet(u"color: rgb(0, 255, 0);")
+```
+
+Esimerkissä käyttöliittymäelementin nimi on `tulostaPushButton` ja tapahtuma on `clicked` (hiiren vasemman-napin painallus). Se kutsuu metodia `updatePrintedLabel(self)`, joka muuttaa käyttöliitymässä olevan tekstin `tulostettuLabel` sisällöksi merkkijonon `'tulostettu'`.
+
+## Varsinaisen ohjelman luominen ja käynnistäminen
+
+Kun luokkamääritykset on tehty, luodaan sovellus ja käynistetään se seuraavalla tavalla:
+
+```python
+# Luodaan sovellus
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynnistetään sovellus ja tapahtumienkäsittelijä
+app.exec()
+```
