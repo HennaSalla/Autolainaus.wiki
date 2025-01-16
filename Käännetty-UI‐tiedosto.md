@@ -1,5 +1,11 @@
 # Python-kielelle käännetty UI-tiedosto
 
+QTDesigner tuottaa **XML** (eXtensible Markup Language) tiedostoja, joissa on ohjeet käyttöliittymän piirtämiseen. Ohjelmointikielet eivät kuitenkaan osaa suoraan käyttää niitä. PySide-projektissa yleensä tehdään erillinen Python-tiedosto, jossa XML-ohjeet ovat suoraan Python-muodossa. UI-tiedosto voidaan muuttaa joko komenolla `Pyside-uic uitiedosto.ui -o pythontiedosto.py` tai asettamalla Visula Studio Codeen **Qt for Python**-laajennus, joka suorittaa konversion automaattisesti aina kuin UI-tiedosto tallennetaan Qt Designer-ohjelmassa. Laajennus luo UI-tiedostosta `_ui.py`-loppuisen tiedoston. Projektissa kannataakin nimetä tiedostot esim. seuraavasti: UI-tiedosto `mainWindow.ui`, käänetty käyttöliittymätiedosto `mainWindow_ui.py` ja varsinaisen ohjelmiston `mainWindow.py`. Tällä tavoin tiedostojen nimet liittävät toisiinsa kuuluvat tiedosto yhteen.
+
+## Varsinaisen sovelluksen ja käyttöliitymän yhdistäminen
+
+Jos alkuperäistä käyttöliitymää `mainWindow.ui` muokataan, kaikki käänettyn käyttöliitymään `mainWindow_ui.py` tehdyt muutokset menetetään. Tästä syystä kaikki oma koodi pitäisi kirjoittaa varsinaiseen ohjelmatiedostoon `mainWindow.py`- Seuraavassa esimerkissä on mallinne, jonka avulla voi yhdistää käyttöliitymän varsinaiseen ohjelmatiedostoon.
+
 ```python
 # PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
 # KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (mainWindow_ui.py)
@@ -27,3 +33,5 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         # Kutsutaan käyttöliittymän muodostusmetodia setupUi
         self.ui.setupUi(self)
 ```
+
+Ohjelman alussa ladataan tarvittavat kirjastot ja moduulit, joiden joukossa on käänetty käyttöliitymä `mainWindow_ui.py`. Sen jälkeen määritellään luokka `MainWindow`, joka perii kahden eri luokan ominaisuudet ja metodit: `QMainWindow`on PySide:n luokka, joka pitää sisällään pääohjelman vaatimat toiminnot. `Ui_MainWindow`-luokka kuuluu käänettyyn käyttöliitymään ja tuo kaikki käyttöliitymän elementit pääohjelmaan.
