@@ -35,3 +35,5 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 ```
 
 Ohjelman alussa ladataan tarvittavat kirjastot ja moduulit, joiden joukossa on käänetty käyttöliitymä `mainWindow_ui.py`. Sen jälkeen määritellään luokka `MainWindow`, joka perii kahden eri luokan ominaisuudet ja metodit: `QMainWindow`on PySide:n luokka, joka pitää sisällään pääohjelman vaatimat toiminnot. `Ui_MainWindow`-luokka kuuluu käänettyyn käyttöliitymään ja tuo kaikki käyttöliitymän elementit pääohjelmaan.
+
+Varsinainen käyttöliitymä luodaan `MainWindow`-luokan olioihin ominaisuutena `self.ui = Ui_Mainwindow()` komenolla, jossa kutsutaan käänetyn käyttöliittymän konstruktorimetodia. Käyttöliitymä ei kuitenkaan ole suoraan käytettävissä, vaan se aktivoidaan metodilla `self.ui.setupUi(self)`
