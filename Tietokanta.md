@@ -27,16 +27,7 @@ Installation Log: C:\Users\MikaVainio\AppData\Local\Temp\install-postgresql.log
 ```
 > 💡 Jos SQL Power Arcitect -ohjelma hukkaa tietokanta-ajureita, poista `pl.ini`-tiedosto ja käynnistä ohjelma uudelleen. Tiedosto on käyttäjän profiilipolussa esim. `C:\Users\adm.STARSOFT\pl.ini`. Polku löytyy ohjelman valikosta: `File - User Preference - General`
 
-# Moduuli tietokannan käsittelyyn
+# Tietokanta palautus
 
-Autolainaussovellusta varten on tehty moduuli `dbOperations.py`, joka mahdollistaa sovelluksen vaatimien tietokantaoperaatoreiden tekemisen. Varsinainen tietokantayhteys määritellään olionmuodostimessa ja luokka sisältää metodit **CRUD**-operaatioihin (Create, Read, Update, Delete). Konstruktori-metodi on seuraava:
+Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla teitokanta luodaan ei voi suorittaa. Myöskään tietokannan varmuuskopioita ei voi suoraan palauttaa. Tästä syystä tietokanta on luotava udelleen graafisesta käyttöliitymästä käsin. Seuraavassa kuvassa on oikeat asetukset: 
 
-```python
-```
-
-## Tiedon lisääminen
-
-Tiedon lisääminen tapahtuu `addToTable`-metodin avulla. Metodi on tehty seuraavalla tavalla:
-
-```python
-```
