@@ -31,7 +31,7 @@ Installation Log: C:\Users\adm\AppData\Local\Temp\install-postgresql.log
 
 Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla teitokanta luodaan ei voi suorittaa. Myöskään tietokannan varmuuskopioita ei voi suoraan palauttaa. Tästä syystä tietokanta on luotava udelleen graafisesta käyttöliitymästä käsin. Seuraavassa kuvassa on oikeat asetukset: 
 
-![graaffisen käyttölitymän luonti]("C:\Users\adm.STARASOFT\Pictures\Screenshots\Screenshot 2025-01-27 134448.png")
+![graafisen käöyttöliitymän rakenne](https://i.imgur.com/4SJJu7c.png)
 
 Graaffinen käyttöliitymä luodaan seuraavan skriptin tietokanna luomiskeis:
 
