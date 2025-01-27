@@ -16,7 +16,7 @@ Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi a
 Installation Directory: C:\Program Files\PostgreSQL\17
 Server Installation Directory: C:\Program Files\PostgreSQL\17
 Data Directory: C:\Program Files\PostgreSQL\17\data
-Database Port: 5433
+Database Port: 5432
 Database Superuser: postgres
 Operating System Account: NT AUTHORITY\NetworkService
 Database Service: postgresql-x64-17
@@ -31,3 +31,19 @@ Installation Log: C:\Users\adm\AppData\Local\Temp\install-postgresql.log
 
 Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla teitokanta luodaan ei voi suorittaa. Myöskään tietokannan varmuuskopioita ei voi suoraan palauttaa. Tästä syystä tietokanta on luotava udelleen graafisesta käyttöliitymästä käsin. Seuraavassa kuvassa on oikeat asetukset: 
 
+![graaffisen käyttölitymän luonti]("C:\Users\adm.STARASOFT\Pictures\Screenshots\Screenshot 2025-01-27 134448.png")
+
+Graaffinen käyttöliitymä luodaan seuraavan skriptin tietokanna luomiskeis:
+
+```sql
+CREATE DATABASE autolainaus
+    WITH
+    OWNER = postgres
+    TEMPLATE = template0
+    ENCODING = 'WIN1252'
+    LC_COLLATE = 'Finnish_Finland.1252'
+    LC_CTYPE = 'Finnish_Finland.1252'
+    LOCALE_PROVIDER = 'libc'
+    CONNECTION LIMIT = -1
+    IS_TEMPLATE = False;
+```
