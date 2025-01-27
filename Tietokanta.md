@@ -47,3 +47,100 @@ CREATE DATABASE autolainaus
     CONNECTION LIMIT = -1
     IS_TEMPLATE = False;
 ```
+Jos palautus ei onnistu edellä kuvatulla tavalla, voi käyttää alkuperäistä **SQL Power Architect**-skriptiä (https://github.com/HennaSalla/Autolainaus/blob/dev-admin/SQL/createTables.sql) tietokannan taulujen ja laskurien (sekvenssien) luomiseen.
+
+```sql
+CREATE TABLE auto (
+                rekisterinumero VARCHAR(7) NOT NULL,
+                merkki VARCHAR(30) NOT NULL,
+                malli VARCHAR(20) NOT NULL,
+                vuosimalli CHAR(4) NOT NULL,
+                CONSTRAINT auto_pk PRIMARY KEY (rekisterinumero)
+);
+COMMENT ON TABLE auto IS 'Ajoneuvon perustiedot';
+
+
+CREATE TABLE ryhma (
+                ryhma VARCHAR(50) NOT NULL,
+                vastuuhenkilo VARCHAR(50),
+                CONSTRAINT ryhma_pk PRIMARY KEY (ryhma)
+);
+COMMENT ON TABLE ryhma IS 'Opiskelijan luokka';
+COMMENT ON COLUMN ryhma.ryhma IS 'Ryhmän nimi, esim. auto22B tai henkilökunta';
+COMMENT ON COLUMN ryhma.vastuuhenkilo IS 'Vastuuopettaja tai lähiesimies';
+
+
+CREATE TABLE lainaaja (
+                hetu CHAR(11) NOT NULL,
+                sahkoposti VARCHAR(30),
+                etunimi VARCHAR(50) NOT NULL,
+                sukunimi VARCHAR(50) NOT NULL,
+                ryhma VARCHAR(50) NOT NULL,
+                ajokorttiluokka VARCHAR(6) NOT NULL,
+                CONSTRAINT lainaaja_pk PRIMARY KEY (hetu)
+);
+COMMENT ON TABLE lainaaja IS 'Lainaajan (opiskelija tai ope) perustiedot';
+COMMENT ON COLUMN lainaaja.hetu IS 'Kansallinen henkiltunnus';
+COMMENT ON COLUMN lainaaja.sahkoposti IS 'Rasekon sähköpostiosoite';
+COMMENT ON COLUMN lainaaja.ryhma IS 'Ryhmän nimi, esim. auto22B tai henkilökunta';
+COMMENT ON COLUMN lainaaja.ajokorttiluokka IS 'Esim AB tai ABCE';
+
+
+CREATE SEQUENCE lainaus_lainausnumero_seq;
+
+CREATE TABLE lainaus (
+                lainausnumero INTEGER NOT NULL DEFAULT nextval('lainaus_lainausnumero_seq'),
+                hetu CHAR(11) NOT NULL,
+                rekisterinumero VARCHAR(7) NOT NULL,
+                lainausaika TIMESTAMP NOT NULL,
+                palautus TIMESTAMP,
+                CONSTRAINT lainaus_pk PRIMARY KEY (lainausnumero)
+);
+COMMENT ON TABLE lainaus IS 'Lainaustapahtuman tiedot';
+COMMENT ON COLUMN lainaus.lainausnumero IS 'Lainaustapahtumalle automaattisesti annettava juokseva numero';
+COMMENT ON COLUMN lainaus.hetu IS 'Kansallinen henkiltunnus';
+COMMENT ON COLUMN lainaus.lainausaika IS 'Päivämäära ja kellonaika, kun auto on otettu lainaan';
+COMMENT ON COLUMN lainaus.palautus IS 'Palautuksen päivä ja kellonaika';
+
+
+ALTER SEQUENCE lainaus_lainausnumero_seq OWNED BY lainaus.lainausnumero;
+
+ALTER TABLE lainaus ADD CONSTRAINT auto_lainaus_fk
+FOREIGN KEY (rekisterinumero)
+REFERENCES auto (rekisterinumero)
+ON DELETE NO ACTION
+ON UPDATE NO ACTION
+NOT DEFERRABLE;
+
+ALTER TABLE lainaaja ADD CONSTRAINT ryhma_lainaaja_fk
+FOREIGN KEY (ryhma)
+REFERENCES ryhma (ryhma)
+ON DELETE NO ACTION
+ON UPDATE NO ACTION
+NOT DEFERRABLE;
+
+ALTER TABLE lainaus ADD CONSTRAINT lainaaja_lainaus_fk
+FOREIGN KEY (hetu)
+REFERENCES lainaaja (hetu)
+ON DELETE NO ACTION
+ON UPDATE NO ACTION
+NOT DEFERRABLE;
+```
+
+Testaamisessa tarvittavan datan voi lisätä seuraavalla skriptillä:
+
+```sql
+--Database example data
+
+INSERT INTO public.ryhma (ryhma, vastuuhenkilo) VALUES ('Auto22', 'Sami Nikkilä');
+INSERT INTO public.ryhma (ryhma, vastuuhenkilo) VALUES ('Autosähkö24', 'Marko Hahto');
+INSERT INTO public.ryhma (ryhma, vastuuhenkilo) VALUES ('Auto23A', 'Harri Kauppi');
+
+INSERT INTO public.auto (rekisterinumero, merkki, malli, vuosimalli, henkilomaara) VALUES ('XSE-778', 'Toyota', 'bz4x', '2024', 5);
+INSERT INTO public.auto (rekisterinumero, merkki, malli, vuosimalli, henkilomaara) VALUES ('AM-15', 'Renault', 'Megane', '2022', 5);
+
+INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('130728-478N', '12345@edu.raseko.fi', 'Jakke', 'Jäynä', 'Auto22', 'AB');
+INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('160201A145X', '55577@edu.raseko.fi', 'Jonne', 'Janttari', 'Auto22', 'A2');
+INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('181203A543R', '65643@edu.raseko.fi', 'Tuittu', 'Kiukkunen', 'Autosähkö24', 'ABEC');
+INSERT INTO public.lainaaja (hetu, sahkoposti, etunimi, sukunimi, ryhma, ajokorttiluokka) VALUES ('150498-169A', '32323@edu.raseko.fi', 'Herman', 'Hoikka', 'Auto22', 'ABD');
+```
