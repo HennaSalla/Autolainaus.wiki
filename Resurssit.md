@@ -6,4 +6,4 @@ Kuvat ja kuvakkeet kannattaa tallentaa erilliseen resurssitiedostoon, jolloin so
 
 Esimerkissä on `user.py` ohjelman liityvä kansio `uiPictures` ja siinä olevista kuvista luotu resurssitiedosto. Klikaamalla kiintoavian kuvaa saadaan näkyviin työkalu, jolla resurssitiedosto luodaan:
 
-![imge]("C:\Users\adm.STARASOFT\Documents\ShareX\Screenshots\2025-01\designer_BKTiNiiTKN.png")
+![uiPictures](https://i.imgur.com/scGOAHT.png)
