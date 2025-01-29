@@ -33,7 +33,11 @@ Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraav
 
 | Tiedosto | Käyttötarkoitus |
 | --- | --- |
-`cipher.py`| Moduuli, jonka funktioiden avulla salataan ja puretaan asetustiedostoissa olevat salasanat
+`barcode.py | Moduuli, joka muodostaa viivakoodin ja siihen liittyvät tarkisteet. Avaimenperien tulostamiseen.
+`cipher.py`| Moduuli, jonka funktioiden avulla salataan ja puretaan asetustiedostoissa olevat salasanat.
+`dbOperations.py` | Moduuli, joka mahdollistaa tietojen lukemisen, tallentamisen ja muuttamisen tietokantapalvelimella.
+`identityCheck2.py` | Moduuli henkilötunnusten oikeellisuuden tarkistamiseen.
+`sound.py` | Moduuli äänipalautteen antamiseen
 `settings.json` | Tietokantapalvelimen astukset on tallennettu JSON-objektiin
 
 Tiedostojen väliset riippuvuudet ilmenevät seuraavasta kaaviosta:
