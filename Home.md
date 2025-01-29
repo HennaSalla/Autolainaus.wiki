@@ -22,9 +22,7 @@ Jos `_ui.py`-tiedostoa ei muodostu sen voi myös tehdä komentoriviltä `pyside6
 
 Ohjelma hyödyntää **PostgreSQL**-tietokantapalvelinta. Siinä on kaksi erillistä sovellusta:
 
-![Moduulien väliset riipuvuudet](https://github.com/HennaSalla/Autolainaus/blob/dev-admin/docs/pictures/Riipuvuudet-sovellukset.drawio.png)
-
-> :exclamation: Korjaa kuvasta `lending.py` muotoon `user.py`
+![Moduulien väliset riipuvuudet](https://github.com/HennaSalla/Autolainaus/blob/dev-admin/docs/pictures/Riippuvuudet-sovellukset.drawio.png)
 
 1. Opiskelijan sovellus, joka mahdollistaa ainoastaan auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa `user.ui`. Python kielelle käänetty tiedosto on `user_ui.py` ja varsinainen ohjelmatiedosto `user.py`
 2. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinin. Pääikkuna on `administrative.ui`. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
