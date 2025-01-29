@@ -40,6 +40,8 @@ Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraav
 `sound.py` | Moduuli äänipalautteen antamiseen
 `settings.json` | Tietokantapalvelimen astukset on tallennettu JSON-objektiin
 
+Moduulit on tallennettu kirjastoksi kansioon `lendingModules`. Jotta kansiota voi käyttää kirjastona sinne on luotava `__init__.py`-tiedosto.
+
 Tiedostojen väliset riippuvuudet ilmenevät seuraavasta kaaviosta:
 
-![Sovellukset ja tietokanta](https://github.com/HennaSalla/Autolainaus/blob/development/docs/pictures/Riippuvuudet.drawio.png)
+![Kirjastojen ja moduulien riippuvuudet](https://github.com/HennaSalla/Autolainaus/blob/dev-admin/docs/pictures/Riippuvuudet-Moduulit.drawio.png)
