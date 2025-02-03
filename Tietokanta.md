@@ -4,7 +4,7 @@ Tietokannan käsitemalli (ER-kaavio) on seuraava:
 
 ![Autolainauksen käsitemalli](https://github.com/HennaSalla/Autolainaus/blob/dev-admin/docs/pictures/AutolainausArchitect.png.png?raw=true)
 
-Tietokanta koostuu kahdesta pääkäsitteestä `lainaaja` ja `auto`. Välittävänä käsitteenä toimii `lainaus` joka yhdistää käsitteet toisiinsa 1-moneen telaatiolla. Käsitemallia luetaan sanallisesti: "Yhdellä lainaajalla on monta lainausta ja autolla on monta lainausta". Lainaustapahtumassa `lainaus` voi olla kerrallaan vain yksi `lainaaja` ja yksi `auto`.
+Tietokanta koostuu kahdesta pääkäsitteestä `lainaaja` ja `auto`. Välittävänä käsitteenä toimii `lainaus` joka yhdistää käsitteet toisiinsa 1-moneen telaatiolla. Käsitemallia luetaan sanallisesti: "Yhdellä lainaajalla on monta lainausta ja autolla on monta lainausta". Lainaustapahtumassa `lainaus` voi olla kerrallaan vain yksi `lainaaja` ja yksi `auto`. Auto-tauluun on myöhemmin lisätty sarake `henilomaara`, jonak tietotyyppi on `INT`.
 
 # Tietokannan hallintajärjestelmä
 
@@ -36,25 +36,14 @@ Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla 
 Graaffinen käyttöliitymä luodaan seuraavan skriptin tietokanna luomiskeis:
 
 ```sql
-CREATE DATABASE autolainaus
-    WITH
-    OWNER = postgres
-    TEMPLATE = template0
-    ENCODING = 'WIN1252'
-    LC_COLLATE = 'Finnish_Finland.1252'
-    LC_CTYPE = 'Finnish_Finland.1252'
-    LOCALE_PROVIDER = 'libc'
-    CONNECTION LIMIT = -1
-    IS_TEMPLATE = False;
-```
-Jos palautus ei onnistu edellä kuvatulla tavalla, voi käyttää alkuperäistä **SQL Power Architect**-skriptiä (https://github.com/HennaSalla/Autolainaus/blob/dev-admin/SQL/createTables.sql) tietokannan taulujen ja laskurien (sekvenssien) luomiseen.
+-- Luo autolainaustietokannan taulut ja laskurit
 
-```sql
 CREATE TABLE auto (
                 rekisterinumero VARCHAR(7) NOT NULL,
                 merkki VARCHAR(30) NOT NULL,
                 malli VARCHAR(20) NOT NULL,
                 vuosimalli CHAR(4) NOT NULL,
+                henkilomaara INT,
                 CONSTRAINT auto_pk PRIMARY KEY (rekisterinumero)
 );
 COMMENT ON TABLE auto IS 'Ajoneuvon perustiedot';
