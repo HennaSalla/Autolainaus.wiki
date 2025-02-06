@@ -14,7 +14,7 @@ Windows-maailmassa käytettävät käsitteet
 * Alasäikeitä luodaan yleensä tiedotonkäsittelyä, video- ja sudiovirtaa (stream) varten.
 * **Prioriteetti (priority)** määrittelee kuinka usein käyttöjärjestelmä antaa säikeelle prosessoriaikaa. Ohjelmoija määrittelee säikeen ns.**perusprioriteetin (base priority)**, jota käyttöjärjestelmä nostaa tai laskee tarpeen mukaan. Useimmissa tilanteissa prioriteetti jätetään määrittelemättä, jolloin se on **normaali (normal)**.
 
-* QThread-säikeistys
+## QThread-säikeistys
 
 PySide6-sovelluksessa kannattaa käyttää Qt:n omaa säikeistystä. Se saadaan käyttöön ottamalla `QThreadPool` ja `Slot` osaksi sovellusta. Toiminnolle, jota halutaan suorittaa omana säikeinnään, luodaan slotti. Sen lisäksi luodaan toinen slotti, joka muodostaa säikeen ja puolestaan kutsuu ensimmäistä slottia, joka suorittaa varsinaisen toiminnon. Seuraavassa esimerkissä toistetaan `wav`-tiedosto omana säikeenään, jolloin käyttöliitymä pysyy responsiivisena myös ääniteidoston toiston aikana. `playWavFile(self)`-metodi on määritelty slotiksi käyttämällä erillistä dekoraattoria `@Slot`. Tämä on varsinainen ääniteidoston toistoruttiini. Sitä kutsutaan toisesta metodista `playWavFileThread(self)`, joka luo säikeen, jossa kutsutaan `playWavFile(self)`-metodia.
 
