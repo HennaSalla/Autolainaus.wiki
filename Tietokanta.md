@@ -167,3 +167,16 @@ CREATE VIEW public.ajossa AS
 ```
 
 Tämä alikysely on taas tallenettu nimellä `public.vapaana`
+
+Peruskäyttäjän käyttöliitymöö varten tehtiin näkymä seuraavan kyselyn avulla:
+
+```sql
+-- Haetaan ajossa olevia autojen perustiedot
+-- ajossa-nakymasta ja autot-taulusta
+
+SELECT ajossa.rekisterinumero, merkki ,malli ,henkilomaara
+FROM public.ajossa, public.auto
+WHERE ajossa.rekisterinumero = auto.rekisterinumero;
+```
+
+Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisempi tapa on käyttää ns. liitosehtoja (join)
