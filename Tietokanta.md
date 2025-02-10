@@ -180,3 +180,11 @@ WHERE ajossa.rekisterinumero = auto.rekisterinumero;
 ```
 
 Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisempi tapa on käyttää ns. liitosehtoja (join)
+
+```sql
+-- Haetaan ajossa olevia autojen perustiedot
+-- ajossa-nakymasta ja autot-taulusta
+
+SELECT ajossa.rekisterinumero, merkki ,malli ,henkilomaara
+FROM public.ajossa INNER JOIN public.auto ON ajossa.rekisterinumero = auto.rekisterinumero;
+```
