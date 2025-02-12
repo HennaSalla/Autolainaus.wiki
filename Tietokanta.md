@@ -188,3 +188,47 @@ Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisemp
 SELECT ajossa.rekisterinumero, merkki ,malli ,henkilomaara
 FROM public.ajossa INNER JOIN public.auto ON ajossa.rekisterinumero = auto.rekisterinumero;
 ```
+
+## Liitostyypit
+
+Tauluja ja näkymiä voidaan liittää eri tavoin toisiinsa. Tietokantapalvelimesta riippuen käytettävissä on seuraavat liitokset:
+* `INNER JOIN` ne rivit valitaan, joissa molempien taulujen vastinkentissä on sama arvo
+* `LEFT OUTER JOIN` vasemmanpuoleisesta taulusta valitaan kaikki rivit ja oikeanpuoleista vain ne rivit, joissa arvo on sama
+* `RIGHT OUTER JOIN` oikeanpuoleisesta taulusta valitaan kaikki rivit ja vasemmanpuoleisesta vain ne rivit, joissa arvo on sama
+* `FULL OUTER JOIN` molemmista tauluista valitaan kaikki rivit
+* `NATURAL JOIN` yhdistää taulut kuten INNER JOIN, mutta sarakenimiä ei määritellä erikseen, ei suositeltava tapa, eikä tuettu kaikissa palvelimissa
+* `CROSS JOIN` tulosjoukossa vasemman taulun rivimäärä X oikean taulun rivimäärä tuloksia -> puutaheinää
+
+Seuraavassa esimerkissä on vasen ulkoliitos, jolla saadaan kaikki opiskelija ja heidän palauttamattomat lainauksensa:
+
+```sql
+SELECT etunimi, sukunimi, ryhma, rekisterinumero
+	FROM public.lainaaja LEFT OUTER JOIN public.lainaus ON lainaaja.hetu = lainaus.hetu
+	WHERE palautus IS NULL;
+```
+
+Tulosjoukko näyttää seuraavalta:
+
+![Näyttökuva 2025-02-12 095522](https://github.com/user-attachments/assets/ce2ead1c-a16a-417c-ab26-5c20bd6000e4)
+
+# Joukko-oppi
+
+Joukko-opilliset operaatiot **unioni (union), leikkaus (intersection) ja erotus (exception)** ovat käytettävissä suurimassa osassa tietokantoja. Unionilla voi yhdistää kaksi tulosjoukkoa toisiinsa. Jos jokin alkio (tietue) esiintyy molemmissa, se tulee tulosjoukkoon vain kerran. Leikkauksessa taas nähdään, mitä yhteisiä alkioita (rivejä) kahdessa joukossa on. Erotuksessa ensimmäisestä joukosta poistetaan jälkimmäisen joukon alkiot.
+
+```sql
+-- Joukko-opillinen ratkaisu: kahden joukon erotus
+
+-- Joukko 1 kaikkien autojen rekisterinumerot
+SELECT rekisterinumero
+	FROM public.auto
+
+-- Erotus operaatio
+EXCEPT
+
+-- Joukko 2 ajossa olevien autojen rekisterinumerot
+SELECT rekisterinumero
+	FROM public.lainaus
+	WHERE palautus IS NULL;
+```
+
+Edellisessä koodissa luodaan vapaina olevien rekisterinumeroiden joukko näkymää varten.
