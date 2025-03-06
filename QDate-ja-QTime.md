@@ -9,18 +9,20 @@ Kellonajat voidaan valita **Time Edit** elementillä (`QTimeEdit`)
 Kontorollista valittu päivämäärät ja kellonajat voidaan lukea seuraavasti:
 
 ```python
-# OHJELMOIDUT SIGNAALIT
+        # OHJELMOIDUT SIGNAALIT
         # ---------------------
-        
-        # Kun päivämäärävalitsinta on päivitetty kutsutaan slottia
-        self.ui.dateEdit.dateChanged.connect(self.getDate)
-        
-          	
+        self.ui.dateEdit.dateChanged.connect(self.getDate) # Päivämäärä
+        self.ui.timeEdit.timeChanged.connect(self.getTime) # Kellonaika
+
     # OHJELMOIDUT SLOTIT
     # ------------------
-
-    # Päivämäärävalitsimen metodi
+    #Päivämäärävalitsimen metodi
     def getDate(self):
-        pythonDate = self.ui.dateEdit.date().toPython() # Python päivä 2025-03-06
-        osDefaultDate = self.ui.dateEdit.date().toString() # Käyttöjärjestelmän oletusmuoto Thu Mar 6 2025
+        date = self.ui.dateEdit.date().toPython() # -> objektina 2025-03-24
+        self.ui.dateLabel.setText(str(date)) # Muutetaan merkkijonoksi ja päivitetään indikaattori
+
+    # Kellonaikavalitsimen metodi
+    def getTime(self):
+        time = self.ui.timeEdit.time().toPython() # -> objektina 10:05:32
+        self.ui.timeLabel.setText(str(time)) # Muutetaan merkkijonoksi ja päivitetään indikaattori
 ```
