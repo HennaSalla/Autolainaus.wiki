@@ -2,7 +2,9 @@
 
 QtDesignerissa on **Date Edit** elementti (`QDataEdit`), johon voidaan syöttää päivämääriä. Elementin lisäominaisuuksista ei saada muutettua kalenterikontrolliksi valitsemalla **calendarPopup**-valinta
 
-Kalenterikontorollista valittu päivämäärä voidaan lukea seuraavasti:
+Kellonajat voidaan valita **Time Edit** elementillä (`QTimeEdit`)
+
+Kontorollista valittu päivämäärät ja kellonajat voidaan lukea seuraavasti:
 
 ```python
 # OHJELMOIDUT SIGNAALIT
